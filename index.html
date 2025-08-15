@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Для самой любимой Зайки</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #1e1a2f;
+      color: #e1bee7;
+      line-height: 1.8;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow: auto;
+    }
+
+    /* Звёзды */
+    .star {
+      position: fixed;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.6;
+      z-index: -1;
+      box-shadow: 0 0 8px white;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.8; }
+    }
+
+    /* Сердечки */
+    .decoration {
+      position: fixed;
+      opacity: 0.1;
+      z-index: -1;
+      font-size: 40px;
+      animation: float 6s infinite ease-in-out;
+    }
+    .decoration.top-left { top: 5%; left: 5%; }
+    .decoration.top-right { top: 10%; right: 8%; }
+    .decoration.bottom-left { bottom: 10%; left: 6%; }
+    .decoration.bottom-right { bottom: 15%; right: 10%; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h1 {
+      font-size: 2.3em;
+      color: #ff4081;
+      margin: 20px 0;
+      text-shadow: 0 0 5px rgba(255, 64, 129, 0.3);
+    }
+
+    .heart {
+      font-size: 50px;
+      color: #ff4081;
+      margin: 10px;
+      text-shadow: 0 0 8px rgba(255, 64, 129, 0.5);
+    }
+
+    .paper {
+      background: #2d2747;
+      background-image: 
+        radial-gradient(circle at 20% 30%, rgba(255, 64, 129, 0.1) 0%, transparent 30%),
+        linear-gradient(rgba(100, 50, 100, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(100, 50, 100, 0.1) 1px, transparent 1px);
+      background-size: 20px 20px;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(255, 64, 129, 0.1);
+      max-width: 800px;
+      width: 90%;
+      margin: 20px auto;
+      border: 1px solid rgba(255, 64, 129, 0.2);
+    }
+
+    .typing-area {
+      font-family: 'Courier New', monospace;
+      font-size: 1.1em;
+      color: #ffffff;
+      min-height: 80px;
+      text-align: left;
+      padding: 15px;
+      background: rgba(40, 30, 60, 0.6);
+      border: 1px solid #4a148c;
+      border-radius: 12px;
+      margin: 20px 0;
+      backdrop-filter: blur(5px);
+    }
+
+    .bunny-container {
+      margin: 20px auto;
+      width: 200px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .typewriter-icon {
+      font-size: 2.5em;
+      margin: 10px;
+      color: #b39ddb;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin: 30px 0;
+    }
+
+    .btn {
+      background: linear-gradient(145deg, #4a148c, #6a1b9a);
+      color: white;
+      border: none;
+      padding: 15px 20px;
+      font-size: 1.2em;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn:hover {
+      background: linear-gradient(145deg, #6a1b9a, #8e24aa);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .section {
+      display: none;
+      width: 90%;
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 30px;
+      background: #2d2747;
+      border-radius: 20px;
+      box-shadow: 0 5px 30px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      border: 1px solid rgba(255, 64, 129, 0.2);
+    }
+
+    .section h2 {
+      color: #ff4081;
+      margin-top: 0;
+      text-shadow: 0 0 5px rgba(255, 64, 129, 0.3);
+    }
+
+    .poem, .encouragement-text {
+      font-style: italic;
+      color: #ce93d8;
+      text-align: left;
+      background: rgba(40, 30, 60, 0.5);
+      padding: 25px;
+      border-radius: 15px;
+      line-height: 1.9;
+      font-size: 1.15em;
+      border: 1px dashed #7c4dff;
+    }
+
+    .timer {
+      font-size: 1.2em;
+      color: #ff4081;
+      margin: 0;
+    }
+
+    .back-btn {
+      background: linear-gradient(145deg, #8e24aa, #9c27b0);
+      margin-top: 20px;
+    }
+
+    .footer {
+      margin: 30px;
+      color: #9575cd;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Звёзды -->
+  <script>
+    for (let i = 0; i < 50; i++) {
+      const star = document.createElement('div');
+      star.classList.add('star');
+      star.style.width = Math.random() * 3 + 'px';
+      star.style.height = star.style.width;
+      star.style.left = Math.random() * 100 + 'vw';
+      star.style.top = Math.random() * 100 + 'vh';
+      star.style.animationDelay = Math.random() * 3 + 's';
+      document.body.appendChild(star);
+    }
+  </script>
+
+  <!-- Сердечки по углам -->
+  <div class="decoration top-left">❤️</div>
+  <div class="decoration top-right">💖</div>
+  <div class="decoration bottom-left">💗</div>
+  <div class="decoration bottom-right">💞</div>
+
+  <!-- Главная -->
+  <div id="home" class="paper">
+    <div class="heart">❤️</div>
+    <h1>Для самой любимой Зайки</h1>
+
+    <div class="bunny-container">
+      <div class="tenor-gif-embed" data-postid="1984526269145962270" data-share-method="host" data-aspect-ratio="1.06667" data-width="200"></div>
+    </div>
+
+    <div class="typewriter-icon">⌨️</div>
+
+    <div class="typing-area" id="typing-text"></div>
+
+    <div class="nav">
+      <button class="btn" id="btn-confession">Признание</button>
+      <button class="btn" id="btn-poem">Мой стих для Зайки</button>
+      <button class="btn" id="btn-encouragement">Ты — умница</button>
+
+      <!-- Кнопка и таймер -->
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+        <button class="btn" id="btn-surprise" disabled>Открыть поздравление</button>
+        <div id="timer" class="timer">Откроется 25 августа в 12:00</div>
+      </div>
+    </div>
+    <p class="footer">С любовью, Вик</p>
+  </div>
+
+  <!-- Признание -->
+  <div id="confession" class="section">
+    <h2>Ты — мой дом</h2>
+    <p>
+      С тобой весь мир может подождать,<br>
+      Я научу его молчать,<br>
+      Лишь чтобы услышать твой голос, что так мил мне.
+    </p>
+    <p>
+      Ты — как тишина после грозы,<br>
+      Как свет в окошке вдалеке,<br>
+      Как песня, что играет в сердце —<br>
+      И не смолкает ни на секунду.
+    </p>
+    <p>
+      Мы прошли через годы, через ссоры и смех,<br>
+      Через молчаливые вечера и бурные ночи,<br>
+      Через «я устал» и «останься»,<br>
+      Через «ты мне нужен» без слов.
+    </p>
+    <p>
+      А всё потому, что ты — не просто любовь.<br>
+      Ты — мой дом.<br>
+      Место, куда я возвращаюсь душой,<br>
+      Даже когда мы в одной комнате.
+    </p>
+    <button class="btn back-btn" id="btn-home-1">← Назад</button>
+  </div>
+
+  <!-- Стих -->
+  <div id="poem" class="section">
+    <h2>Стих для Зайки</h2>
+    <div class="poem">
+      Где вы — друзья мои или враги?<br>
+      Как вам удобней — я не попрошу ваше помощи руки.<br>
+      В жизни моей вас не было,<br>
+      Когда падал я, стоял на коленях<br>
+      Перед холодным алтарём судьбы.<br><br>
+
+      Лишь она тогда засияла —<br>
+      Словно солнечный луч в ночи беззвёздной,<br>
+      Как ангел, спустившийся на мои молитвы.<br>
+      В её подъезд приходил я,<br>
+      Понимая — только она спасёт меня.<br><br>
+
+      Полюбил, не отпустил я впредь,<br>
+      Забывал — но в сердце не мог стереть.<br>
+      Ревновал, но продолжал держать её за руку,<br>
+      Благодарен ей за каждый миг, проведённый с ней.<br><br>
+
+      С тех пор доспехи — тяжёлый груз,<br>
+      Но снял их лишь перед ней, уйдя в мир грёз.<br>
+      И если вдруг получу в спину стрелу от неё —<br>
+      Не буду злиться, приму как дар её....<br><br>
+
+      Я бы написал песен грустных тону,<br>
+      Взял гитару в руки и пел серенады.<br>
+      Тот дом, что шестой по счёту, тот подъезд, что роднее дома,<br>
+      Те места, где впервые целовал тебя, чувства, что отдавал.<br><br>
+
+      Я люблю тебя и так хочу обратно,<br>
+      Так хочу тебя и так ненавижу.<br>
+      Боже, дай мне жить с ней вечно, не дай умереть.<br>
+      Просто быть с тобою рядом — это дар ценный,<br>
+      Как дар небес.
+    </div>
+    <button class="btn back-btn" id="btn-home-2">← Назад</button>
+  </div>
+
+  <!-- Ты — умница -->
+  <div id="encouragement" class="section">
+    <h2>Ты — умница</h2>
+    <div class="encouragement-text">
+      В общем, любимая… Да, сайт писался не совсем мной, да и почти на коленке — может, даже не шикарен, и допиливался не раз.<br><br>
+
+      Но дело сейчас не в этом.<br><br>
+
+      Я просто хотел сказать: несмотря на твоё внутреннее состояние и на то, что происходит вокруг, ты всё равно очень крутая.<br>
+      И даже не просто сильная — наверное, целый Супермен.<br><br>
+
+      Я хочу дальше по жизни восхищаться твоей красотой, твоим умом, твоими шутками — всей тобой.<br>
+      Ведь ты — моя музыка, которая будоражит меня изнутри.<br><br>
+
+      Я верю в тебя.<br>
+      В твои начинания.<br>
+      В твои силы.<br>
+      В твои планы.<br><br>
+
+      Да, бывают и взлёты, и падения.<br>
+      Но мы падаем, чтобы выше взлететь.<br>
+      А тебе и бесконечность — не предел.<br><br>
+
+      Я пишу эти слова поддержки…<br>
+      А сам реву, как девчонка.<br><br>
+
+      Ты настолько волнуешь моё сердце,<br>
+      что я стал проявлять с тобой эмоции,<br>
+      которые раньше были мне чужды.<br><br>
+
+      Пусть меня распнут на кресте, если я лжу.<br>
+      Пусть ворон выклюет мне язык.<br><br>
+
+      Но ты и правда — единственная такая на весь мир.<br><br>
+
+      Я верю в тебя —<br>
+      как родитель в ребёнка,<br>
+      как тренер в ученика.<br><br>
+
+      И всегда буду рядом:<br>
+      поддерживать,<br>
+      помогать,<br>
+      подталкивать вперёд — к свершениям.<br><br>
+
+      На веки влюблённый<br>
+      и очарованный тобой<br>
+      поэт<br>
+      с душой кота<br>
+      под луной<br>
+      на крыше.
+    </div>
+    <button class="btn back-btn" id="btn-home-3">← Назад</button>
+  </div>
+
+  <!-- Поздравление -->
+  <div id="surprise" class="section">
+    <h2>Сюрприз для Зайки</h2>
+    <p>Этот сюрприз откроется, когда наступит твой День Рождения.</p>
+    <div id="birthdayMessage" style="display: none;">
+      <p>
+        С Днём Рождения, моя родная!<br>
+        Каждый год с тобой — как первый.<br>
+        Ты — мой самый главный праздник.<br>
+        Я люблю тебя безмерно.
+      </p>
+      <p>
+        Ты — женщина, которая научила меня верить,<br>
+        Что любовь бывает настоящей.<br>
+        Что можно быть рядом 11 лет —<br>
+        И всё ещё дрожать от твоего взгляда.
+      </p>
+      <p>
+        Пусть этот год будет мягким к тебе,<br>
+        Щедрым на улыбки,<br>
+        Лёгким на плечи,<br>
+        И бесконечным в счастье.
+      </p>
+      <p>
+        Ты заслуживаешь всего самого светлого.<br>
+        А я обещаю — буду рядом.<br>
+        Всегда.
+      </p>
+      <p><em>С днём, когда ты появилась в этом мире.<br>
+         С днём, когда появилась в моём.</em></p>
+      <p><strong>❤️ Твой, Вик</strong></p>
+    </div>
+    <div id="timer" class="timer">Откроется 25 августа в 12:00</div>
+    <button class="btn" id="btn-surprise-open" disabled>Открыть поздравление</button>
+    <button class="btn back-btn" id="btn-home-4">← Назад</button>
+  </div>
+
+  <!-- Скрипты -->
+  <script>
+    // Гарантированная навигация
+    function showSection(id) {
+      document.querySelectorAll('.section, #home').forEach(el => {
+        el.style.display = 'none';
+      });
+      const target = document.getElementById(id);
+      if (target) {
+        target.style.display = 'block';
+        setTimeout(() => {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+      }
+    }
+
+    // Назначаем обработчики
+    document.addEventListener('DOMContentLoaded', function () {
+      document.getElementById('btn-confession').onclick = () => showSection('confession');
+      document.getElementById('btn-poem').onclick = () => showSection('poem');
+      document.getElementById('btn-encouragement').onclick = () => showSection('encouragement');
+      document.getElementById('btn-surprise').onclick = () => showSection('surprise');
+      document.getElementById('btn-home-1').onclick = () => showSection('home');
+      document.getElementById('btn-home-2').onclick = () => showSection('home');
+      document.getElementById('btn-home-3').onclick = () => showSection('home');
+      document.getElementById('btn-home-4').onclick = () => showSection('home');
+
+      // Эффект печатания
+      const text = "С тобой весь мир может подождать... Я научу его молчать, лишь чтобы услышать твой голос, что так мил мне.";
+      let index = 0;
+      const el = document.getElementById('typing-text');
+
+      function typeText() {
+        if (el && index < text.length) {
+          el.textContent += text.charAt(index);
+          index++;
+          setTimeout(typeText, 50);
+        }
+      }
+      typeText();
+
+      // Таймер
+      const btn = document.getElementById('btn-surprise');
+      const message = document.getElementById('birthdayMessage');
+      const timer = document.getElementById('timer');
+      const targetDate = new Date('2025-08-25T12:00:00+03:00').getTime();
+
+      function checkDate() {
+        const now = Date.now();
+        if (now >= targetDate) {
+          btn.disabled = false;
+          btn.textContent = "Открыть поздравление ❤️";
+          timer.style.display = 'none';
+          if (message) message.style.display = 'block';
+        } else {
+          const diff = targetDate - now;
+          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+          timer.textContent = `Откроется через: ${days} дн. ${hours} ч.`;
+          btn.disabled = true;
+        }
+      }
+
+      checkDate();
+      setInterval(checkDate, 1000);
+    });
+
+    // 💖 Сердечки при клике
+    document.body.addEventListener('click', (e) => {
+      const heart = document.createElement('div');
+      heart.textContent = '❤️';
+      heart.style.position = 'fixed';
+      heart.style.left = e.clientX + 'px';
+      heart.style.top = e.clientY + 'px';
+      heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+      heart.style.transform = 'translate(-50%, -50%)';
+      heart.style.zIndex = '1000';
+      heart.style.pointerEvents = 'none';
+      heart.style.transition = 'top 1s ease, opacity 1s ease';
+      document.body.appendChild(heart);
+
+      // Анимация: поднимается и исчезает
+      setTimeout(() => {
+        heart.style.top = (e.clientY - 100) + 'px';
+        heart.style.opacity = '0';
+      }, 100);
+
+      // Удаляем из DOM
+      setTimeout(() => {
+        heart.remove();
+      }, 1100);
+    });
+  </script>
+
+  <!-- Tenor -->
+  <script async src="https://tenor.com/embed.js"></script>
+
+</body>
+</html>
